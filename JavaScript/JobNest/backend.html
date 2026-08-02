@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Apply - frontend developer</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        background: #f5f9ff;
+        color: white;
+      }
+      .section-project h2 {
+        font-size: 32px;
+        color: #222;
+      }
+      .logo span {
+        color: rgb(22, 204, 204);
+      }
+      .logo {
+        color: black;
+      }
+
+      nav a {
+        margin-left: 20px;
+        text-decoration: none;
+      }
+      button {
+        padding: 10px 20px;
+        border-radius: 8px;
+      }
+      .btn {
+        display: inline-block;
+        text-decoration: none;
+        background: green;
+        color: white;
+        border-radius: 5px;
+        padding: 10px 20px;
+        border-radius: 8px;
+        box-shadow: darkgreen;
+      }
+
+      /* main layout */
+      .apply-container {
+        width: 84%;
+        margin: 40px auto;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr; /*grid me 2 column banenge 1.1fr=pahala column thoda chauda hoga (job details) 1fr=dusra column thoda chhota hoga(dono same barabar chahiye to 1fr 1fr) */
+        gap: 25px;
+        padding-bottom: 60px;
+      }
+      /* card */
+      .job-details,
+      .apply-form {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        padding: 28px;
+      }
+      .job-details h2,
+      .apply-form h2 {
+        margin-bottom: 25px;
+      }
+      /* job card */
+      .job-card {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+        margin-bottom: 25px;
+      }
+      .company-logo img {
+        width: 80px;
+        height: 80px;
+        border-radius: 12px;
+        border: 1px solid #ddd;
+        padding: 10px;
+        background: #fff;
+      }
+      .job-info h3 {
+        font-size: 28px;
+        margin-bottom: 8px;
+      }
+      .job-info h4 {
+        color: #2563eb;
+        margin-bottom: 18px;
+      }
+      .job-meta {
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+      hr {
+        margin: 25px 0;
+        border: none;
+        border-top: 1px solid #ddd;
+      }
+      .job-details h3 {
+        margin: 20px 0 12px;
+      }
+      .job-details p {
+        color: #555;
+        line-height: 1.8;
+      }
+      .job-details ul {
+        margin-left: 22px;
+      }
+      .job-details li {
+        margin: 10px 0;
+        color: #555;
+      }
+      .job-bottom {
+        margin-top: 30px;
+      }
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        padding: 12px 22px;
+        border: 2px solid #2563eb;
+        color: #2563eb;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+      .back-btn:hover {
+        background: #2563eb;
+        color: #fff;
+      }
+
+      /*====== FORM ======*/
+      .input-box {
+        margin-bottom: 20px;
+      }
+      .input-box label {
+        display: block;
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #333;
+      }
+      .input-box input,
+      .input-box textarea {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #dcdcdc;
+        border-radius: 8px;
+        outline: none;
+        font-size: 15px;
+        transition: 0.3s;
+      }
+      .input-box input:focus,
+      .input-box textarea:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 8px rgba(37, 99, 235, 0.15);
+      }
+      .input-box textarea {
+        resize: vertical;
+        min-height: 150px;
+      }
+      .input-box small {
+        display: block;
+        margin-top: 8px;
+        color: #777;
+        font-size: 13px;
+      }
+
+      /* submit buttom */
+      .submit-btn {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(90deg, #2563eb, #3b82f6);
+        color: #fff;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+      }
+      .submit-btn i {
+        margin-right: 8px;
+      }
+      .secure-text {
+        margin-top: 18px;
+        color: #666;
+        font-size: 14px;
+      }
+      .secure-text i {
+        color: #2563eb;
+        margin-right: 6px;
+      }
+
+      .site-footer {
+        background: #0a2a66;
+        color: hsl(0, 11%, 95%);
+        padding: 40px 20px 20px; /*upar 40px, niche 20px*/
+        margin-top: 50px; /*upar wale content se gap*/
+      }
+
+      .footer-container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr); /*4 barabar column banega*/
+        gap: 30px; /*column ke bich gap*/
+        max-width: 1200px;
+        margin: 0 auto; /*bich me*/
+      }
+
+      .footer-col ul {
+        list-style: none; /*dot hata do*/
+        padding: 0;
+      }
+
+      .footer-col a {
+        text-decoration: none; /*underline hata do*/
+        font-size: 14px;
+        line-height: 2; /*line ke beech gap*/
+        color: white;
+      }
+
+      .footer-buttom {
+        text-align: center;
+        border-top: 1px solid #ddd; /*upar halki line*/
+        margin-top: 30px;
+        padding-top: 20px;
+        font-size: 13px;
+      }
+      .f {
+        text-align: center;
+        padding: 20px;
+      }
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 20px;
+      }
+      nav ul li {
+        text-decoration: none;
+        color: blue;
+        padding: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="container">
+      <h2 class="logo">Job<span>Portal</span></h2>
+
+      <nav>
+        <a href="jobportal.html">Home</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="companies.html">Companies</a>
+        <a href="About.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="login.html" class="btn">Login</a>
+        <a href="register.html" class="btn">Register</a>
+      </nav>
+    </header>
+
+    <!--main container-->
+    <section class="apply-container">
+      <!--left side-->
+      <div class="job-details">
+        <h2>Job Details</h2>
+
+        <div class="job-card">
+          <div class="company-logo">
+            <img src="./images/images (4).jpg" />
+          </div>
+
+          <div class="job-info">
+            <h3>Backend Developer</h3>
+            <h4>Amazon</h4>
+
+            <div class="job-meta">
+              <span>
+                <i class="fa-solid fa-location-dot"></i>
+                Pune, India
+              </span>
+
+              <span>
+                <i class="fa-regular fa-calender"></i>
+                Full time
+              </span>
+
+              <span>
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+                7-11 LPA
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <hr />
+
+        <h3>Job Description:-</h3>
+
+        <p>
+          We are looking for a skilled Backend Developer to build secure and
+          scalable server-side applications. You will work with APIs, database,
+          and cloud technologies.
+        </p>
+
+        <h3>Responsibilities:-</h3>
+
+        <ul>
+          <li>Develop REST APIs.</li>
+          <li>Manage databases.</li>
+          <li>Optimize server performance.</li>
+          <li>Collaborate with frontend developers.</li>
+        </ul>
+
+        <h3>Requirements:-</h3>
+
+        <ul>
+          <li>2-4 Years Experience.</li>
+          <li>Java / Node.js / Python.</li>
+          <li>MySQL / PostgreSQL.</li>
+          <li>Git & GitHub.</li>
+          <li>Problem Solving Skills.</li>
+        </ul>
+
+        <hr />
+
+        <div class="job-bottom">
+          <a href="jobs.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Jobs
+          </a>
+        </div>
+      </div>
+
+      <!--===right side===-->
+
+      <div class="apply-form">
+        <h2>Apply for this Job</h2>
+
+        <form>
+          <div class="input-box">
+            <label>Full Name *</label>
+            <input type="text" placeholder="Enter Your full name" required />
+          </div>
+
+          <div class="input-box">
+            <label>Email Address *</label>
+            <input type="email" placeholder="Enter Your email" required />
+          </div>
+
+          <div class="input-box">
+            <label>Phone Number *</label>
+            <input type="tel" placeholder="Enter Your phone number" required />
+          </div>
+
+          <div class="input-box">
+            <label>Resume (PDF/DOC/DOCX) *</label>
+            <input type="file" required />
+            <small>Max file size: 5MB</small>
+          </div>
+
+          <div class="input-box">
+            <label>Cover Letter(Optional) *</label>
+            <textarea
+              rows="7"
+              placeholder="Write something about Yourself..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <i class="fa-solid fa-paper-plane"></i>
+            Submit Application
+          </button>
+
+          <p class="secure-text">
+            <i class="fa-solid fa-lock"></i>
+            Your information is safe with us.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-col">
+          <!--col 1: about us-->
+          <h2>JobPortal</h2>
+          <p>
+            Find your dream job from thousands of opportunities around the
+            world.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <!--col 2: quick links-->
+          <h2>For Job Seekers</h2>
+          <ul>
+            <li><a href="#">Browse Jobs</a></li>
+            <li><a href="#">Upload Resume</a></li>
+            <li><a href="#">Job Alerts</a></li>
+            <li><a href="#">Career Advice</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <!--col 3:customer service-->
+          <h2>For Employers</h2>
+          <ul>
+            <li><a href="#">Post a Job</a></li>
+            <li><a href="#">Browser Candidates</a></li>
+            <li><a href="#">Pricing Plans</a></li>
+            <li><a href="#">Employers Login</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <!--col 4: contact us-->
+          <h2>Company</h2>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & COnditions</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
